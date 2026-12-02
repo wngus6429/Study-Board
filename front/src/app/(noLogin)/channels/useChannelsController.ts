@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { useMessage } from "@/app/store/messageStore";
+import { resolveMediaUrl } from "@/app/utils/mediaUrl";
 
 // API 함수들 import
 import {
@@ -48,14 +49,7 @@ export default function useChannelsController({
   const { data: session } = useSession();
   const { showMessage } = useMessage();
   const queryClient = useQueryClient();
-  const getImageUrl = (link: string): string => {
-    if (/^https?:\/\//i.test(link)) {
-      return encodeURI(link);
-    }
-
-    const imagePath = link.startsWith("/") ? link : `/${link}`;
-    return `${process.env.NEXT_PUBLIC_BASE_URL}${encodeURI(imagePath)}`;
-  };
+  const getImageUrl = (link: string): string => resolveMediaUrl(link) ?? "";
 
   // 관리자 권한 확인
   const isSuperAdmin = session?.user?.is_super_admin === true;

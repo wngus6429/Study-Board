@@ -1,5 +1,7 @@
 # Study-Board 구조 다시 보기
 
+[日本語版](ja/README.md) · [일본어 draw.io](ja/study-board-ja.drawio)
+
 [편집용 draw.io 열기](study-board.drawio) · [AWS](01-aws.png) · [화면과 API](02-requests.png) · [로그인](03-login.png) · [글쓰기](04-story.png) · [데이터 관계](05-data.png)
 
 **채널에서 글 하나를 읽고, 로그인해서 사진이 있는 글을 쓰는 순서**로 따라가 보세요. 배포 구성이 궁금하면 1장, 기능을 다시 개발하려면 2장부터 보면 됩니다.
